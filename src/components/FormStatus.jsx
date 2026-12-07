@@ -20,7 +20,7 @@ export function DemoBanner({ configured }) {
   );
 }
 
-export default function FormStatus({ status, error, summary, successTitle, successText, children }) {
+export default function FormStatus({ status, error, summary, successTitle, successText, mailtoHref, children }) {
   const ref = useRef(null);
   const [copied, setCopied] = useState(false);
 
@@ -52,6 +52,17 @@ export default function FormStatus({ status, error, summary, successTitle, succe
       setCopied(false);
     }
   };
+
+  if (status === 'mailto') {
+    return (
+      <div className="form-status form-status--demo" role="status" tabIndex={-1} ref={ref}>
+        <Info size={22} aria-hidden="true" />
+        <div>
+          <p className="form-status__title">Nous vous redirigeons vers votre messagerie</p>
+        </div>
+      </div>
+    );
+  }
 
   if (status === 'success') {
     return (

@@ -24,7 +24,7 @@ export default function BookingForm({ initialService }) {
   const [sent, setSent] = useState(null);
   const [summary, setSummary] = useState('');
   const { status, error, send, reset } = useFormSubmit();
-  const { configured } = getFormConfig();
+  const { configured } = getFormConfig('booking');
   const hydrated = useHydrated();
 
   const bounds = hydrated ? dateBounds() : { min: undefined, max: undefined };
@@ -82,6 +82,7 @@ export default function BookingForm({ initialService }) {
     setSummary(text);
     if (isBot(values)) return;
     const ok = await send({
+      form: 'booking',
       subject: `Demande de réservation — ${formatDateFr(values.date)} ${values.time} — ${values.name.trim()}`,
       fields,
       replyTo: values.email.trim() || undefined,

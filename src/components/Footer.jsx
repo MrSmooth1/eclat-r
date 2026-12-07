@@ -54,9 +54,10 @@ export default function Footer() {
           <Link to="/confidentialite">Confidentialité</Link>
         </p>
         <p className="site-footer__disclaimer">
-          <p className="site-footer__credit">
-            Site conçu et développé par <strong>DevSp4ce inc.</strong>
-          </p>
+          Les visuels de personnel sont des illustrations et ne représentent pas des membres réels de l'équipe.
+        </p>
+        <p className="site-footer__credit">
+          Site conçu et développé par <strong>DevSp4ce inc.</strong>
         </p>
       </div>
     </footer>

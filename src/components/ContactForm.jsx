@@ -37,8 +37,8 @@ export default function ContactForm({ initial = {} }) {
   const [withFormula, setWithFormula] = useState(Boolean(formula));
   const [errors, setErrors] = useState({});
   const [sentSummary, setSentSummary] = useState('');
-  const { status, error, send, reset } = useFormSubmit();
-  const { configured } = getFormConfig();
+  const { status, error, mailtoHref, send, reset } = useFormSubmit();
+  const { configured, mode } = getFormConfig('contact');
 
   const update = (e) => {
     const { name, value, type, checked } = e.target;
@@ -77,13 +77,15 @@ export default function ContactForm({ initial = {} }) {
     setSentSummary(summary);
     if (isBot(values)) return; // ignoré silencieusement
     const ok = await send({
+      form: 'contact',
       subject: `Demande de devis — ${f['Service souhaité']} — ${f['Nom']}`,
       fields: f,
       replyTo: values.email.trim() || undefined,
       fromName: values.name.trim(),
       honeypot: values.website,
     });
-    if (ok) setValues({ ...empty });
+    // En mode mailto, on garde la saisie : l'envoi n'est pas confirmé.
+    if (ok === true) setValues({ ...empty });
   };
 
   const busy = status === 'submitting';
@@ -127,11 +129,16 @@ export default function ContactForm({ initial = {} }) {
       <Honeypot value={values.website} onChange={update} />
 
       <button type="submit" className="btn btn--gold btn--block" disabled={busy} aria-disabled={busy}>
-        <span>{busy ? 'Envoi en cours…' : 'Envoyer ma demande'}</span>
+        <span>{busy ? 'Envoi en cours…' : mode === 'mailto' ? 'Préparer mon e-mail' : 'Envoyer ma demande'}</span>
       </button>
+
+      {mode === 'mailto' && status === 'idle' && (
+        <p className="form__note">Votre messagerie s'ouvrira avec votre demande pré-remplie, adressée à contact@eclatresidences.com.</p>
+      )}
 
       <FormStatus
         status={status}
+        mailtoHref={mailtoHref}
         error={error}
         summary={sentSummary}
         successTitle="Merci, votre message a bien été transmis à notre équipe."

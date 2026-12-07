@@ -4,13 +4,15 @@ import { FormNotConfiguredError, submitForm } from '../services/formSubmission.j
 const COOLDOWN_MS = 30000;
 
 /**
- * États : idle | submitting | success | error | unconfigured
+ * États : idle | submitting | success | mailto | error | unconfigured
+ * - mailto       : la messagerie du visiteur a été ouverte (envoi à faire par lui).
  * - success      : le fournisseur a confirmé la réception (réponse HTTP + JSON).
  * - unconfigured : aucun envoi n'a eu lieu (mode démonstration).
  */
 export function useFormSubmit() {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const [mailtoHref, setMailtoHref] = useState('');
   const lastSent = useRef(0);
 
   const send = useCallback(async (payload) => {
@@ -22,7 +24,12 @@ export function useFormSubmit() {
     setStatus('submitting');
     setError('');
     try {
-      await submitForm(payload);
+      const result = await submitForm(payload);
+      if (result.via === 'mailto') {
+        setMailtoHref(result.href);
+        setStatus('mailto');
+        return 'mailto';
+      }
       lastSent.current = Date.now();
       setStatus('success');
       return true;
@@ -42,5 +49,5 @@ export function useFormSubmit() {
     setError('');
   }, []);
 
-  return { status, error, send, reset };
+  return { status, error, mailtoHref, send, reset };
 }

@@ -6,7 +6,7 @@ import { usePageMeta } from '../hooks/usePageMeta.js';
 
 export default function Privacy() {
   usePageMeta('/confidentialite');
-  const { provider } = getFormConfig();
+  const { provider, mode } = getFormConfig('contact');
   return (
     <>
       <PageHero title="Politique de confidentialité" />
@@ -39,13 +39,21 @@ export default function Privacy() {
         </p>
 
         <h2>Destinataires et prestataires</h2>
-        <p>
-          Les demandes sont transmises par e-mail à l'équipe d'Éclat Résidences au moyen d'un service d'envoi de
-          formulaires{provider ? ` (${provider})` : ' [prestataire à préciser]'}, qui agit comme sous-traitant.
-          Ce prestataire peut traiter les données hors du Cameroun : [À compléter — pays d'hébergement, garanties et,
-          le cas échéant, formalités auprès de l'Autorité de protection des données à caractère personnel].
-          Vos données ne sont ni vendues ni cédées.
-        </p>
+        {mode === 'mailto' ? (
+          <p>
+            Le formulaire de contact ne transmet rien par lui-même : il ouvre votre propre messagerie avec un e-mail
+            pré-rempli adressé à {site.email}, que vous choisissez d'envoyer. Les données transitent alors par votre
+            fournisseur de messagerie et celui d'Éclat Résidences. Vos données ne sont ni vendues ni cédées.
+          </p>
+        ) : (
+          <p>
+            Les demandes sont transmises par e-mail à l'équipe d'Éclat Résidences au moyen d'un service d'envoi de
+            formulaires{provider ? ` (${provider})` : ' [prestataire à préciser]'}, qui agit comme sous-traitant.
+            Ce prestataire peut traiter les données hors du Cameroun : [À compléter — pays d'hébergement, garanties et,
+            le cas échéant, formalités auprès de l'Autorité de protection des données à caractère personnel].
+            Vos données ne sont ni vendues ni cédées.
+          </p>
+        )}
 
         <h2>Durée de conservation</h2>
         <p>{fill(legal.dataRetention)}</p>

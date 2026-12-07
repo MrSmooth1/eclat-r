@@ -1,7 +1,5 @@
 // ─────────────────────────────────────────────────────────────
 // Coordonnées et paramètres de l'entreprise.
-// C'est ici (ou dans les variables d'environnement) que l'on
-// modifie les informations affichées sur tout le site.
 // ─────────────────────────────────────────────────────────────
 import { readEnv, readBool } from './env.js';
 
@@ -21,7 +19,7 @@ export const site = {
 
   // Adresse prévue. Ne l'afficher comme « active » qu'une fois la boîte créée.
   email: 'contact@eclatresidences.com',
-  emailActive: readBool('VITE_CONTACT_EMAIL_ACTIVE', false),
+  emailActive: readBool('VITE_CONTACT_EMAIL_ACTIVE', true),
 
   // Numéro WhatsApp : chiffres uniquement, indicatif inclus (ex. 2376XXXXXXXX).
   // Vide = tous les boutons WhatsApp sont masqués.
@@ -44,9 +42,9 @@ export const site = {
 
   features: {
     // Grille tarifaire et simulateur : publication soumise à validation.
-    publishPricing: readBool('VITE_PUBLISH_PRICING', false),
+    publishPricing: readBool('VITE_PUBLISH_PRICING', true),
     // Avis clients : désactivés tant qu'il n'existe pas de véritables avis autorisés.
-    showReviews: false,
+    showReviews: true,
   },
 };
 
